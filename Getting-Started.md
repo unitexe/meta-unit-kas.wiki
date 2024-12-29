@@ -76,15 +76,15 @@ Deactivate envirionment, it is good to go.
 deactivate
 ```
 
-# Build an image
-This is one example of a build targeting scarthgap release for `poky` distro and `olimex-imx8mp-evb` machine.
+# Build a QEMU image
+This is one example of a build targeting scarthgap release for `poky` distro and `qemuarm64` machine.
 
 ## Initialize kas environment
 How one configures the environment depends on the image they want to build. Configure the build, work, sstate & download directories according to your needs.
 
 ```bash
 export KAS_CONTAINER_ENGINE=podman
-export KAS_BUILD_DIR="/home/$(whoami)/dev/yocto/unit/build/scarthgap/poky/olimex-imx8mp-evb/"
+export KAS_BUILD_DIR="/home/$(whoami)/dev/yocto/unit/build/scarthgap/poky/qemuarm64/"
 export KAS_WORK_DIR=$KAS_BUILD_DIR
 export SSTATE_DIR="/home/$(whoami)/dev/yocto/unit/build/scarthgap/sstate/"
 export DL_DIR="/home/$(whoami)/dev/yocto/unit/dl"
@@ -100,15 +100,11 @@ mkdir -p $KAS_BUILD_DIR
 source ~/.venv.yocto/bin/activate
 ```
 
-## Run kas-container
+## Build
 ```bash
-kas-container build ~/dev/src/meta-unit-kas/images/poky/olimex-imx8mp-evb/core-image-base/scarthgap.yml
+kas-container build ~/dev/src/meta-unit-kas/images/poky/qemuarm64/core-image-base/scarthgap.yml
 ```
-
-# Flash partitioned image to boot media
-The boot media in this example is an SD card. We use `bmaptool` to flash the partitioned wic image to the device. All of the existing partitions on the boot media must be unmounted before proceeding. The SD cards write lock switch can't be enabled either. Be sure to update paths and devices accordingly.
+# Run
 ```bash
-cd $KAS_BUILD_DIR && sudo bmaptool copy --bmap tmp/deploy/images/olimex-imx8mp-evb/core-image-base-olimex-imx8mp-evb.rootfs.wic.bmap tmp/deploy/images/olimex-imx8mp-evb/core-image-base-olimex-imx8mp-evb.rootfs.wic.gz /dev/mmcblk0
+kas-container --runtime-args --privileged shell ~/dev/src/meta-unit-kas/images/poky/qemuarm64/core-image-base/scarthgap.yml -c 'runqemu slirp nographic'
 ```
-
-After this one should be able to run the image on the target and login as root without a password.
