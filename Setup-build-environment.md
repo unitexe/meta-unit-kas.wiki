@@ -1,5 +1,5 @@
 # Overview
-This is how I setup new build environments to use kas, it's not the only way to do it. I use `kas-container` instead of `kas` so docker or podman is needed.
+This is how I setup new build environments to use kas, it's not the only way to do it. I use `kas-container` instead of `kas` so docker or podman is needed. Only need to do this once.
 
 # Create python virtual environment
 Could use existing one too, use name of your choice.
