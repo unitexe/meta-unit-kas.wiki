@@ -1,4 +1,5 @@
 # Overview
+Build and run a QEMU image.
 
 # Activate python virtual environment
 ```bash
@@ -31,6 +32,7 @@ kas-container build ~/dev/src/meta-unit-kas/images/poky/qemuarm64/core-image-bas
 ```
 
 # Run
+This step is unique to images targeting QEMU machines.
 ```bash
 kas-container --runtime-args --privileged shell ~/dev/src/meta-unit-kas/images/poky/qemuarm64/core-image-base/scarthgap.yml -c 'runqemu slirp nographic'
 ```
