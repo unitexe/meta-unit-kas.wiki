@@ -24,7 +24,7 @@ mkdir -p $KAS_BUILD_DIR
 
 # Build
 ```bash
-kas-container build ~/dev/src/meta-unit-kas/images/pokyless/amd64-container/app-container/scarthgap.yml
+kas-container build images/pokyless/amd64-container/app-container/scarthgap.yml
 ```
 
 # Load
