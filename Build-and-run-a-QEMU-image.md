@@ -21,11 +21,6 @@ export DL_DIR="/home/$(whoami)/dev/yocto/unit/dl"
 * The `SSTATE_DIR` will vary based on the release being targeted, all distro and machine combinations for a particular release share the same sstate cache
 * The same `DL_DIR` is used for all combinations of distro/machine/release
 
-If this is the first time building for this particular combination of release/distro/machine then create the `KAS_BUILD_DIR` as it won't get created automatically. The sstate and download directories will get automatically created by bitbake.
-```bash
-mkdir -p $KAS_BUILD_DIR
-```
-
 # Build
 ```bash
 kas-container build images/poky/qemuarm64/core-image-base/scarthgap.yml
