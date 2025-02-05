@@ -17,11 +17,6 @@ export DL_DIR="/home/$(whoami)/dev/yocto/unit/dl"
 ```
 * Could replace `pokyless` with `rocky` here if we want musl
 
-If this is the first time building for this particular combination of release/distro/machine then create the `KAS_BUILD_DIR` as it won't get created automatically. The sstate and download directories will get automatically created by bitbake.
-```bash
-mkdir -p $KAS_BUILD_DIR
-```
-
 # Build
 ```bash
 kas-container build images/pokyless/amd64-container/app-container/scarthgap.yml
