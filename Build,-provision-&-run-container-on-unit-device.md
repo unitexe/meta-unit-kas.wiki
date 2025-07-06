@@ -2,6 +2,7 @@
 1. Build an arm64 OCI container using yocto & kas, the [app-container](https://git.yoctoproject.org/meta-virtualization/tree/recipes-demo/images/app-container.bb) demo flask app provided by `meta-virtualization` specifically
 2. Provision OCI image to local registry from USB drive using [skopos](https://github.com/unitexe/skopos)
 3. Run using podman
+4. Test using curl
 
 # Activate python virtual environment
 ```bash
