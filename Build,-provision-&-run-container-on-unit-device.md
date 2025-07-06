@@ -4,12 +4,13 @@
 3. Run using podman
 4. Test using curl
 
-# Activate python virtual environment
+# Build
+## Activate python virtual environment
 ```bash
 source ~/.venv.yocto/bin/activate
 ```
 
-# Configure
+## Configure kas environment
 Configure the build, work, sstate and download directories based on the distro, machine and release. Update paths accordingly.
 ```bash
 export KAS_CONTAINER_ENGINE=podman
@@ -19,7 +20,7 @@ export SSTATE_DIR="/media/data/dev/yocto/unit/build/whinlatter/sstate/"
 export DL_DIR="/media/data/dev/yocto/unit/dl"
 ```
 
-# Build
+Build the OCI image.
 ```bash
 kas-container build images/pokyless/arm64-container/app-container/whinlatter.yml
 ```
