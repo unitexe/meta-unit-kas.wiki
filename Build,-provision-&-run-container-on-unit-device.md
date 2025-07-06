@@ -72,7 +72,7 @@ SSH into device and run the following command.
 podman run -d -p 10000:9000 localhost:5000/app-container:latest
 ```
 
-# Test
+## Test
 Send a get request to the `oe` endpoint, this will output `Hello from OpenEmbedded!`.
 ```bash
 curl http://0.0.0.0:10000/oe/ && echo
@@ -83,7 +83,7 @@ Send a get request to the `yocto` endpoint, this will output `Hello from Yocto!`
 curl http://0.0.0.0:10000/yocto/ && echo
 ```
 
-# Cleanup
+## Cleanup
 Stop container.
 ```bash
 podman stop -l
